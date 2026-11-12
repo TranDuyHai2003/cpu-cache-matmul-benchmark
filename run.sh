@@ -13,7 +13,7 @@ if [ "$MODE" = "cache" ]; then
 
 elif [ "$MODE" = "matmul" ]; then
     g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic \
-        src/matmul.cpp -o build/matmul
+        src/matmul.cpp src/matmul_main.cpp src/matrix_utils.cpp src/benchmark.cpp src/csv.cpp -o build/matmul
 
     if [ "$#" -ge 2 ]; then
         printf '%s\n' "$2" | ./build/matmul
