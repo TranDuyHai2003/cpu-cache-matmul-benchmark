@@ -42,6 +42,20 @@ int main()
 
     check(matrixEqual(C, expected), "matmulIKJInto");
 
+    std::vector<double> expectedAcc = {20, 23, 44, 51};
+
+    std::fill(C.begin(), C.end(), 1.0);
+
+    matmulIJKInto(A, B, C, n);
+
+    check(matrixEqual(C, expectedAcc), "matmulIJKInto accumulates");
+
+    std::fill(C.begin(), C.end(), 1.0);
+
+    matmulIKJInto(A, B, C, n);
+
+    check(matrixEqual(C, expectedAcc), "matmulIKJInto accumulates");
+
     if (failures == 0)
     {
         std::cout << "All tests PASSED\n";
