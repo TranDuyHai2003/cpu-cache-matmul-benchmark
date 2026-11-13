@@ -3,10 +3,11 @@
 #include <algorithm>
 #include <iostream>
 #include <vector>
+#include <string>
 
 static int failures = 0;
 
-void check(bool ok, const char *name)
+void check(bool ok, const std::string &name)
 {
     if (!ok)
     {
@@ -19,43 +20,55 @@ void check(bool ok, const char *name)
     }
 }
 
-int main()
+void checkAllMatmul(const std::vector<double> &A,
+                    const std::vector<double> &B,
+                    const std::vector<double> &expected,
+                    int n,
+                    const std::string &label)
 {
-    const int n = 2;
-    std::vector<double> A = {1, 2, 3, 4};
-    std::vector<double> B = {5, 6, 7, 8};
-    std::vector<double> expected = {19, 22, 43, 50};
+    const std::size_t size = static_cast<std::size_t>(n) * n;
 
-    // --- 2 hàm trả về ma trận mới ---
-    check(matrixEqual(matmul(A, B, n), expected), "matmul");
-    check(matrixEqual(matmulIKJ(A, B, n), expected), "matmulIKJ");
-    // --- 2 hàm Into: C += A*B ---
-    std::vector<double> C(n * n, 0.0);
+    // 0. Dữ liệu test hợp lệ
+    bool validInput = A.size() == size && B.size() == size && expected.size() == size;
+    check(validInput, label + " / input size");
+    if (!validInput)
+        return; // dữ liệu sai thì không chạy tiếp (tránh đọc ngoài biên)
+    check(matrixEqual(matmul(A, B, n), expected), label + " / matmul");
+    check(matrixEqual(matmulIKJ(A, B, n), expected), label + " / matmulIKJ");
 
+    std::vector<double> C(size, 0.0);
     matmulIJKInto(A, B, C, n);
 
-    check(matrixEqual(C, expected), "matmulIJKInto");
+    check(matrixEqual(C, expected), label + " / matmulIJKInto");
 
     std::fill(C.begin(), C.end(), 0.0);
 
     matmulIKJInto(A, B, C, n);
 
-    check(matrixEqual(C, expected), "matmulIKJInto");
+    check(matrixEqual(C, expected), label + " / matmulIKJInto");
 
-    std::vector<double> expectedAcc = {20, 23, 44, 51};
+    std::vector<double> expectedAcc = expected;
+    for (double &x : expectedAcc)
+    {
+        x += 1.0;
+    }
 
     std::fill(C.begin(), C.end(), 1.0);
 
     matmulIJKInto(A, B, C, n);
 
-    check(matrixEqual(C, expectedAcc), "matmulIJKInto accumulates");
+    check(matrixEqual(C, expectedAcc), label + " / matmulIJKInto accumulates");
 
     std::fill(C.begin(), C.end(), 1.0);
 
     matmulIKJInto(A, B, C, n);
 
-    check(matrixEqual(C, expectedAcc), "matmulIKJInto accumulates");
+    check(matrixEqual(C, expectedAcc), label + " / matmulIKJInto accumulates");
+}
 
+int main()
+{
+    checkAllMatmul({1, 2, 3, 4}, {5, 6, 7, 8}, {19, 22, 43, 50}, 2, "2x2");
     if (failures == 0)
     {
         std::cout << "All tests PASSED\n";
