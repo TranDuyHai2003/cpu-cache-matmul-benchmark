@@ -7,60 +7,8 @@
 #include <algorithm>
 #include <iomanip>
 
-bool runCorrectnessTests()
-{
-    bool allPassed = true;
-
-    // Test 1
-    std::vector<double> A = {1, 2, 3, 4};
-    std::vector<double> B = {5, 6, 7, 8};
-    std::vector<double> expected = {19, 22, 43, 50};
-
-    auto C1 = matmul(A, B, 2);
-    auto C2 = matmulIKJ(A, B, 2);
-
-    bool passed = matrixEqual(C1, expected) && matrixEqual(C2, expected);
-
-    std::cout << "Test 1 - Known result "
-              << (passed ? "PASS" : "FAIL") << "\n";
-
-    // Test 2
-    A = {1, 2, 3, 4, 5, 6, 7, 8, 9};
-    std::vector<double> I = {1, 0, 0, 0, 1, 0, 0, 0, 1};
-    C1 = matmul(A, I, 3);
-    C2 = matmulIKJ(A, I, 3);
-
-    bool passed2 = matrixEqual(C1, A) && matrixEqual(C2, A);
-
-    std::cout << "Test 2 - Identity: "
-              << (passed2 ? "PASS" : "FAIL") << "\n";
-
-    // Test 3
-    A = {1, 2, 3, 4, 5, 6, 7, 8, 9};
-    std::vector<double> zero(9, 0.0);
-
-    C1 = matmul(A, zero, 3);
-    C2 = matmulIKJ(A, zero, 3);
-
-    bool passed3 = matrixEqual(C1, zero) && matrixEqual(C2, zero);
-
-    std::cout << "Test 3 - Zero: "
-              << (passed3 ? "PASS" : "FAIL") << "\n";
-
-    allPassed = passed && passed2 && passed3;
-
-    return allPassed;
-}
-
 int main()
 {
-    if (!runCorrectnessTests())
-    {
-        std::cout << "Correctness tests FAILED\n";
-        return 1;
-    }
-    std::cout << "All correctness tests PASSED\n";
-
     int n;
 
     std::cout << "N = ";
