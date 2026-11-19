@@ -63,13 +63,13 @@ int main()
 
     std::vector<double> ijkResults;
     std::vector<double> ikjResults;
-
-    ijkResults.reserve(4);
-    ikjResults.reserve(4);
+    constexpr int trials = 4;
+    ijkResults.reserve(trials);
+    ikjResults.reserve(trials);
 
     std::cout << std::fixed << std::setprecision(3);
 
-    for (int trial = 0; trial < 4; trial++)
+    for (int trial = 0; trial < trials; trial++)
     {
         double ijkMs, ikjMs;
 
@@ -96,12 +96,13 @@ int main()
     std::sort(ijkResults.begin(), ijkResults.end());
     std::sort(ikjResults.begin(), ikjResults.end());
 
+    // median của 4 phần tử = TB phần tử [1] và [2]; đổi trials thì phải sửa
     double ijkMedian = (ijkResults[1] + ijkResults[2]) / 2.0;
     double ikjMedian = (ikjResults[1] + ikjResults[2]) / 2.0;
 
     if (ikjMedian > 0.0)
     {
-        saveCsv(n, ijkMedian, ikjMedian);
+        saveCsv(n, ijkMedian, ikjMedian, trials);
     }
 
     std::cout << "\nFinal IJK median: "
