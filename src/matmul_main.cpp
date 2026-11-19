@@ -2,6 +2,7 @@
 #include "matrix_utils.hpp"
 #include "benchmark.hpp"
 #include "csv.hpp"
+#include "build_info.hpp"
 #include <iostream>
 #include <vector>
 #include <algorithm>
@@ -10,6 +11,10 @@
 int main()
 {
     int n;
+    std::cout << "Build: " << BENCH_BUILD_TYPE
+              << " | flags: " << BENCH_CXX_FLAGS
+              << " | sanitizer: " << BENCH_SANITIZER
+              << " | compiler: " << BENCH_COMPILER << "\n";
 
     std::cout << "N = ";
     if (!(std::cin >> n) || n < 1 || n > 256)

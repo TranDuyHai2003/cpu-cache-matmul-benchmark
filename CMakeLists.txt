@@ -19,5 +19,11 @@ add_executable(cpu_bench src/matmul_main.cpp src/benchmark.cpp src/csv.cpp)
 target_link_libraries(cpu_bench PRIVATE matmul_core)
 target_compile_options(cpu_bench PRIVATE -Wall -Wextra -Wpedantic)
 
+string(TOUPPER "${CMAKE_BUILD_TYPE}" BENCH_BT_UPPER)
+target_compile_definitions(cpu_bench PRIVATE
+    BENCH_BUILD_TYPE="${CMAKE_BUILD_TYPE}"
+    BENCH_CXX_FLAGS="${CMAKE_CXX_FLAGS} ${CMAKE_CXX_FLAGS_${BENCH_BT_UPPER}}"
+)
+
 add_executable(cache_bench src/main.cpp)
 target_compile_options(cache_bench PRIVATE -Wall -Wextra -Wpedantic)
