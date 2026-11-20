@@ -2,6 +2,7 @@ import csv
 import sys
 from collections import defaultdict
 import matplotlib.pyplot as plt
+from statistics import median
 
 CSV_PATH = "results/matmul_results_v2.csv"
 
@@ -27,17 +28,14 @@ groups = defaultdict(list)
 for r in selected:
     groups[int(r["n"])].append(r)
 
-def mean(values):
-    return sum(values) / len(values)
-
 n_values = sorted(groups)
-ijk_times = [mean([float(r["ijk_ms"]) for r in groups[n]]) for n in n_values]
-ikj_times = [mean([float(r["ikj_ms"]) for r in groups[n]]) for n in n_values]   
-speedups  = [mean([float(r["speedup"]) for r in groups[n]]) for n in n_values]  
+ijk_times = [median([float(r["ijk_ms"]) for r in groups[n]]) for n in n_values]
+ikj_times = [median([float(r["ikj_ms"]) for r in groups[n]]) for n in n_values]   
+speedups  = [median([float(r["speedup"]) for r in groups[n]]) for n in n_values]  
 runs      = [len(groups[n]) for n in n_values]
 
 for n, s, k in zip(n_values, speedups, runs):
-    print(f"n={n}: speedup {s:.2f}x (mean of {k} run(s))")
+    print(f"n={n}: speedup {s:.2f}x (median of {k} run(s))")
 
 subtitle = f"{compiler}, flags:{flags}"
 
