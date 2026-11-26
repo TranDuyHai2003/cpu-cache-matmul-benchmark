@@ -30,3 +30,6 @@ target_compile_options(cache_bench PRIVATE -Wall -Wextra -Wpedantic)
 
 add_executable(stride_bench src/stride_bench.cpp)
 target_compile_options(stride_bench PRIVATE -Wall -Wextra -Wpedantic)
+
+add_executable(latency_bench src/latency_bench.cpp)
+target_compile_options(latency_bench PRIVATE -Wall -Wextra -Wpedantic)
