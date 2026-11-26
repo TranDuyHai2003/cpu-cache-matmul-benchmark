@@ -27,3 +27,6 @@ target_compile_definitions(cpu_bench PRIVATE
 
 add_executable(cache_bench src/main.cpp)
 target_compile_options(cache_bench PRIVATE -Wall -Wextra -Wpedantic)
+
+add_executable(stride_bench src/stride_bench.cpp)
+target_compile_options(stride_bench PRIVATE -Wall -Wextra -Wpedantic)
