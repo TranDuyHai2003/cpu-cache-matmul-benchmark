@@ -73,13 +73,11 @@ int main()
             double s4 = sumStride4(a, stride);
             auto t4 = std::chrono::steady_clock::now();
 
-            // TODO 2: nếu s != n thì in lỗi ra std::cerr và return 1
             if (s != n)
             {
                 std::cerr << "Sai tổng: stride=" << stride << " s=" << s << "\n";
                 return 1;
             }
-            // TODO 3: đổi (t1 - t0) sang nanosecond (kiểu double), chia cho n, rồi push_back vào times
             times.push_back(std::chrono::duration<double, std::nano>(t1 - t0).count() / n);
 
             if (s4 != n)
@@ -89,7 +87,6 @@ int main()
             }
             times4.push_back(std::chrono::duration<double, std::nano>(t4 - t3).count() / n);
         }
-        // TODO 4: sort times, lấy phần tử ở giữa (median), in ra "stride,median"
         std::cout << stride << "," << medianOf(times) << "," << medianOf(times4) << "\n";
     }
 }
