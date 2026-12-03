@@ -1,4 +1,5 @@
 // Ngày 057 phần 2: đo độ trễ từng tầng cache bằng pointer chasing
+#include "stats.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cstddef>
@@ -46,15 +47,6 @@ std::size_t chase(const std::size_t *next, std::size_t hops)
     for (std::size_t h = 0; h < hops; ++h)
         i = next[i];
     return i;
-}
-
-double medianOf(std::vector<double> v)
-{
-    std::sort(v.begin(), v.end());
-    std::size_t count = v.size();
-    if (count % 2 == 1)
-        return v[count / 2];                        // lẻ: đúng 1 phần tử ở giữa
-    return (v[count / 2 - 1] + v[count / 2]) / 2.0; // chẵn: trung bình 2 phần tử ở giữa
 }
 
 // Cấp vùng nhớ cho n số size_t, căn theo 2 MB.

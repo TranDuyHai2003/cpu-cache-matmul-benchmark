@@ -1,4 +1,5 @@
 // Ngày 057: đo ảnh hưởng của cache line bằng cách đọc mảng với các stride khác nhau
+#include "stats.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cstddef>
@@ -33,16 +34,6 @@ double sumStride4(const std::vector<double> &a, std::size_t stride)
             s0 += a[i];
     }
     return s0 + s1 + s2 + s3;
-}
-
-// Median của các giá trị (nhận bản sao vì phải sort)
-double medianOf(std::vector<double> v)
-{
-    std::sort(v.begin(), v.end());
-    std::size_t count = v.size();
-    if (count % 2 == 1)
-        return v[count / 2];                        // lẻ: đúng 1 phần tử ở giữa
-    return (v[count / 2 - 1] + v[count / 2]) / 2.0; // chẵn: trung bình 2 phần tử ở giữa
 }
 
 int main()
